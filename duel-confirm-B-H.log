@@ -1,0 +1,20 @@
+Bounty: The Friday Afternoon Alibi | brief chars: 286 | provider: dashscope | ronde: 2
+{
+ "label_a": "A",
+ "label_b": "B",
+ "wins_a": 0,
+ "wins_b": 0,
+ "score_a": 0,
+ "score_b": 0,
+ "rounds": [
+  "TIE",
+  "TIE"
+ ],
+ "decisive": false,
+ "margin": 0,
+ "reason_1": "unparsed:  HTTP 403: {\"error\":{\"message\":\"The free quota has been exhausted. To continue accessing the model on a paid basis, pleas",
+ "reason_2": "unparsed:  HTTP 403: {\"error\":{\"message\":\"The free quota has been exhausted. To continue accessing the model on a paid basis, pleas",
+ "winner": "TIE"
+}
+TIDAK PASTI — jangan dipakai sebagai gate (margin 0, ronde: TIE TIE)
+calls: 4, cost: $0 (kuota gratis DashScope glm-5.3)
