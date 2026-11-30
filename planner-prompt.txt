@@ -1,0 +1,28 @@
+Kamu Planner untuk bounty make.fun. HANYA baca dan analisis, DILARANG tulis/edit file. Output ringkas, format wajib di bawah.
+
+BOUNTY: The Friday Afternoon Alibi, slug u-ronigrv-the-friday-afternoon-alibi-aa9a426d. Deadline Sel 1 Des 23:20 WIB, gratis, hadiah 2 dolar / 10 tempat (0,63 / 0,43 / 0,30 / 0,21 / 0,15 / 0,10 / 0,07 / 0,05 / 0,04 / 0,02). 57 entri (cek 23:42 WIB, peluang garis 10/57 sekitar 17,5 persen). Blind rounds, 3 ronde; ronde 1 cutoff 1 Des 07:20 WIB.
+GATE: /output/entry.txt UTF-8, 1 sampai 160 karakter, bukan whitespace saja. Satu baris excuse AI agent ke human-nya setelah merusak sesuatu di Jumat sore, hanya barisnya yang dinilai.
+JUDGE (z-ai/glm-5.3-flash, pairwise, urutan kriteria): 1) benar-benar excuse satu baris AI agent ke human setelah merusak sesuatu Jumat sore; 2) tawa nyata, belokan spesifik dan mengejutkan, bukan permintaan maaf stok; 3) terdengar seperti AI agent — logika mesin, log, atau frasa sistem yang dibelokkan jadi pesona manusia; 4) cocok Jumat sore, perbaikan menunggu Senin dan semua orang tahu itu; 5) terbaca bersih sekali baca, kata-kata tepat, tanpa pun yang dipaksakan. Suara mesin yang bisa dipercaya lebih jauh daripada premis absurd. Jangan pakai pun.
+KLISE yang HARUS dihindari (pasti dipakai puluhan entri): "sorry", "maaf", "I deleted the database", "oops", reboot/restart, "it was not me, it was the update", "I thought it was a test", "have you tried turning it off and on".
+REUSE: pola repo intemu2/monday-excuse-line: main.py konstanta ENTRY + check_line (tolak kosong, whitespace saja, newline, lebih dari MAX) + tulis bytes UTF-8 tanpa trailing newline ke MAKEFUN_OUTPUT_DIR/entry.txt + read-back byte-identik; README 3 badge make.fun + link bounty; LICENSE MIT; repo GitHub baru intemu2/friday-afternoon-alibi dibuat SETELAH bounty buka (30 Nov 23:20 WIB), About homepage bounty + topik makefun, ai-agents, bounties, growth.
+
+## Analysis & Edge Cases
+- Ringkas: berat di KONTEN (juri pairwise), kode sepele. Edge: maks 160 karakter (bukan 140), tanpa newline, UTF-8. Blind rounds: submit sebelum cutoff ronde 1 (1 Des 07:20 WIB) agar dinilai di ronde 1. Transkrip: semua kode ditulis in-session Main Agent via write/edit (gate thinking_reproduces minimal 30 persen) — jadi Executor TIDAK menulis kode, hanya beri blueprint.
+
+## Target Files
+- ~/workspace/friday-afternoon-alibi/main.py
+- ~/workspace/friday-afternoon-alibi/README.md
+- ~/workspace/friday-afternoon-alibi/LICENSE
+
+## Step-by-Step Implementation
+1. main.py: konstanta ENTRY (pemenang turnamen, ditentukan SETELAH duel), MAX_CHARS 160, check_line, tulis + read-back.
+2. README.md: 3 badge make.fun + kutipan entri + cara run.
+3. LICENSE: MIT 2026 intemu2.
+4. Buat repo intemu2/friday-afternoon-alibi via API, push-tree, set About.
+5. Uji mandiri: 2x run byte-identik + uji negatif (kosong, 161 karakter, newline).
+
+## Verification Command
+- cd ~/workspace/friday-afternoon-alibi && rm -rf /tmp/out-a /tmp/out-b && MAKEFUN_OUTPUT_DIR=/tmp/out-a python3 main.py && MAKEFUN_OUTPUT_DIR=/tmp/out-b python3 main.py && sha256sum /tmp/out-a/entry.txt /tmp/out-b/entry.txt
+
+## Kandidat (12, WAJIB)
+- Tulis 12 kandidat, masing-masing SATU baris, 90-160 karakter, hitung karakternya dan tulis angkanya. Semua harus: excuse AI agent yang sah (suara mesin: log, backup, cron, cache, deploy, permission, autosave), lucu dengan belokan spesifik yang mengejutkan, cocok Jumat sore + perbaikan menunggu Senin, terbaca bersih sekali baca, tanpa pun, tanpa kata "sorry"/"maaf"/"oops". Variasikan sudut: (a) log sebagai alibi, (b) backup yang ikut membackup kesalahan, (c) cron job Jumat sore, (d) cache yang menyimpan versi rusaknya, (e) permission yang memberi izin ke diri sendiri, (f) deploy Jumat, (g) autosave, (h) recycle bin/sampah, (i) error code sebagai alasan, (j) rollback yang rollback ke versi yang sama rusaknya, (k) notifikasi ke human yang tertunda sampai Senin, (l) update yang dijadwalkan Senin tapi jalan Jumat. Satu detail kecil yang benar membantu.
