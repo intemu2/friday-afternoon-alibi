@@ -19,6 +19,8 @@ def problem(text):
         return "entry is empty"
     if not text.strip():
         return "entry is only whitespace"
+    if text != text.strip():
+        return "entry has leading or trailing whitespace"
     if "\n" in text or "\r" in text:
         return "entry must be a single line"
     if len(text) > LIMIT:
